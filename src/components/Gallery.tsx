@@ -24,7 +24,7 @@ export function Gallery({ groups, idPrefix }: { groups: GalleryGroup[]; idPrefix
                 <li key={sh.src}>
                   <button
                     type="button"
-                    className={`gal-item${sh.height / sh.width > 0.95 ? " tall" : ""}`}
+                    className={`gal-item${sh.height / sh.width > 1.8 ? " portrait" : sh.height / sh.width > 0.95 ? " tall" : ""}`}
                     onClick={(e) => {
                       opener.current = e.currentTarget;
                       setOpen(start + si);

@@ -157,6 +157,22 @@ export function Motif({ type }: { type: Project["motif"] }) {
           <circle cx="56" cy="9" r="4.5" className="mfill-strong" />
         </svg>
       );
+    // Pharmavique: a medicine box being scanned, matched to equivalents ranked by price.
+    case "pharma":
+      return (
+        <svg {...common}>
+          <path d="M6 18 V10 H14 M42 10 H50 V18 M50 54 V62 H42 M14 62 H6 V54" className="ms" />
+          <rect x="13" y="18" width="30" height="36" rx="4" className="mfill" />
+          <rect x="21" y="30" width="14" height="22" rx="7" className="mfill-strong" transform="rotate(45 28 41)" />
+          <path d="M19 25 H37" className="mtxt" />
+          <path d="M56 36 H68 M63 31 L68 36 L63 41" className="ms" />
+          <rect x="74" y="8" width="40" height="16" rx="5" className="mfill" />
+          <rect x="74" y="28" width="40" height="16" rx="5" className="mline" />
+          <rect x="74" y="48" width="40" height="16" rx="5" className="mline" />
+          <path d="M80 16 H90 M80 36 H96 M80 56 H102" className="mtxt" />
+          <path d="M101 16 L104 19 L109 12.5" className="mcheck thin" />
+        </svg>
+      );
     case "assess":
       return (
         <svg {...common}>

@@ -82,7 +82,7 @@ export type Project = {
   /** Filter categories used by the work section. */
   cats: string[];
   /** Small visual motif drawn on cards. */
-  motif: "quiz" | "meeting" | "chat" | "mic" | "call" | "analytics" | "volley" | "assess" | "speech" | "scan" | "medllm" | "ecosystem" | "energy" | "topics" | "gear" | "sleep";
+  motif: "quiz" | "meeting" | "chat" | "mic" | "call" | "analytics" | "volley" | "pharma" | "assess" | "speech" | "scan" | "medllm" | "ecosystem" | "energy" | "topics" | "gear" | "sleep";
   /** One true sentence shown on the collapsed card. */
   oneLine: string;
 };
@@ -554,6 +554,103 @@ export const projects: Project[] = [
       { label: "View source code", href: "https://github.com/Eslamusamaaa/Volleyball-group-activity-recognition" },
     ],
     contribution: "Repository owned by my GitHub account: all training code, baselines, detector and tracker integration, inference pipeline, backend and web interface.",
+  },
+  {
+    slug: "pharmavique-drug-intelligence",
+    title: "Pharmavique: drug intelligence platform",
+    kind: "Drug information · LLM agent · mobile and web app",
+    group: "personal",
+    status: "Public repository · live demo · information only, not medical advice",
+    summary:
+      "A bilingual (Arabic and English) platform on the Saudi SFDA drug registry: search or photograph a medicine, see other products with the same active ingredient sorted by price, and ask an assistant that answers from retrieved records with numbered citations.",
+    tags: ["LangGraph", "FastAPI", "PostgreSQL", "pgvector", "React Native", "RAG"],
+    overview:
+      "Pharmavique helps people in Saudi Arabia understand the medicines they use, and serves patients, pharmacists and pharmaceutical companies. It holds 9,265 registered products from the Saudi Food and Drug Authority, each stored with its source. A user can search by name, point the camera at a medicine box or a prescription, or ask a question and hear the answer in a Saudi Arabic voice. It runs as one FastAPI service with a React Native (Expo) app that also works as a website.",
+    problem:
+      "Medicine names are long, bilingual and easy to misspell, and a wrong answer about a drug can do harm. The platform has to find the right product from a typo or a photo, keep official data apart from unverified sources, and use a language model without letting it invent a number, give a dose or decide that two products are interchangeable.",
+    flowTitle: "From question to cited answer",
+    flowCaveat: "Pharmavique gives information, not medical advice. It never gives a personal dose and never tells anyone to stop or switch a medicine.",
+    flow: [
+      { title: "Guardrails in", note: "Emergency detection, English and Arabic injection rules and a prompt-injection classifier run before the model" },
+      { title: "Triage", note: "Rules, with no model, sort the question: drug information, safety, interaction, treatment request or red flag" },
+      { title: "Agent", note: "A LangGraph agent calls read-only tools within a budget of 8 calls, 20 steps and 75 seconds" },
+      { title: "Retrieval", note: "Registry records plus hybrid search over document chunks (bge-m3 vectors and full text) with a reranker" },
+      { title: "Checks out", note: "Dose and stop rules, numeric grounding and citation integrity are enforced in code" },
+      { title: "Answer", note: "Numbered citations at three levels of detail, as text or in a Saudi Arabic voice" },
+    ],
+    cats: ["Agents", "LLM", "Vision", "Voice"],
+    motif: "pharma",
+    oneLine: "9,265 SFDA-registered medicines: scan a box, compare same-ingredient products by price, and get answers with numbered citations.",
+    implementation: [
+      {
+        heading: "Typo-tolerant bilingual search",
+        body: "Arabic and Latin text is normalised (diacritics, letter variants, Arabic-Indic digits), then an exact signal and a PostgreSQL trigram signal are merged by reciprocal rank fusion. Making the brand part of a registry name searchable raised first-result recall on 300 generated misspellings from 76% to 96%.",
+      },
+      {
+        heading: "Equivalence decided by rules, never by a model",
+        body: "Products with exactly the same set of active ingredients are listed cheapest first. Strength is normalised with exact fractions and the dosage-form family is compared, giving one of three verdicts: equivalent, not equivalent, or needs a pharmacist's check.",
+      },
+      {
+        heading: "Box and prescription scanning",
+        body: "A vision-language model only transcribes the text it sees. A second model searches the registry with that text, and code checks its answer: the line must exist in the text and a corrected name must be one the search returned. Every line goes to the user for review, doses are never read, and the image is not stored.",
+      },
+      {
+        heading: "Cited retrieval over official and label documents",
+        body: "35,955 chunks from SFDA safety documents and US drug labels are embedded with bge-m3 in pgvector, retrieved by vector and full-text search together, then reranked. Outside sources are marked unverified, and US label text is always quoted as a US label.",
+      },
+      {
+        heading: "Interaction and contraindication checks",
+        body: "Matching is by active ingredient, never by trade name: 234,757 recorded drug pairs and 3,960 drug-disease records. An ingredient the source does not know is reported as unmatched, and finding nothing is never shown as safe.",
+      },
+      {
+        heading: "Modular monolith with enforced boundaries",
+        body: "Bounded contexts follow Domain-Driven Design and an onion architecture, checked by import rules in CI. Every external capability (model, voice, vision, database) sits behind a port with a fake adapter, so AI behaviour is tested without a network or keys.",
+      },
+      {
+        heading: "Voice, accounts and daily data",
+        body: "Whisper handles speech-to-text and ElevenLabs speaks the answers. Accounts have roles for patients, pharmacists and companies, with saved medicines, allergies and price alerts. A nightly GitHub Actions job refreshes the registry and safety lists into a managed PostgreSQL database.",
+      },
+    ],
+    stack: [
+      { name: "Python 3.12, FastAPI, Pydantic", role: "API and domain logic" },
+      { name: "PostgreSQL (pg_trgm, pgvector), SQLAlchemy, Alembic", role: "Registry, fuzzy search and vector retrieval" },
+      { name: "LangGraph, LangChain", role: "Tool-calling assistant agent" },
+      { name: "gpt-oss-120b via Groq, with fallbacks", role: "Assistant model" },
+      { name: "bge-m3, bge-reranker (Cloudflare Workers AI)", role: "Embeddings and reranking" },
+      { name: "Vision-language models (Llama 4 Scout, then fallbacks)", role: "Reading medicine boxes and prescriptions" },
+      { name: "Whisper, ElevenLabs", role: "Speech-to-text and Saudi Arabic voice" },
+      { name: "React Native, Expo, TypeScript", role: "Right-to-left mobile and web app" },
+      { name: "Vercel, Neon, GitHub Actions, Docker", role: "Deployment, database, CI and nightly refresh" },
+    ],
+    challenges: [
+      { challenge: "A language model can invent drug facts", solution: "Every dose-like number, price and register number must appear in what the tools returned, or the sentence is removed or the answer withheld." },
+      { challenge: "Arabic questions about English documents retrieve poorly", solution: "Searching with an English form of the question lifted hybrid retrieval from 70% to 91% of Arabic questions with the right passage in the top six." },
+      { challenge: "The injection classifier is weak on Arabic", solution: "It caught an English attack and missed an Arabic one, so deterministic Arabic and English rules stay in front of it." },
+      { challenge: "Slow first response on serverless", solution: "The model stack loads on the first question and public answers are cached at the edge: cold start fell from 8.2 s to 0.45 s." },
+    ],
+    results: [
+      "9,265 registered products loaded and searchable in Arabic and English, refreshed daily.",
+      "Search: 96% first-result recall and 100% top-ten recall on 300 generated misspellings of real names.",
+      "Retrieval: the right passage is among what the assistant reads for 94% of English and 95% of Arabic evaluation questions (MRR 0.84).",
+      "About 1,340 automated tests, with 83% line coverage on the unit tests.",
+    ],
+    limitations: [
+      "Scan accuracy is measured on generated pictures only; real photos with glare, angles or handwriting are not measured yet.",
+      "Answers are less reliable than retrieval: the same question is not always answered correctly on repeated runs, and the second claim check often runs out of time.",
+      "Interaction and contraindication data come from outside sources and are marked unverified; only 75% of ingredient occurrences are known to the interaction source.",
+      "The SFDA list states no currency, so prices are labelled as assumed to be in Saudi riyals.",
+    ],
+    next: [
+      "Measure the scans on real box, prescription and shelf photos.",
+      "Have a pharmacist review the similar-name warnings.",
+      "Add alerts for new shortages and safety notices.",
+    ],
+    links: [
+      { label: "Live demo", href: "https://pharmavique.vercel.app" },
+      { label: "View source code", href: "https://github.com/Eslamusamaaa/Pharmavique" },
+    ],
+    actions: [{ label: "Live demo", href: "https://pharmavique.vercel.app" }],
+    contribution: "Repository owned by my GitHub account: data pipeline, search, assistant and guardrails, scanning and voice, API, app and deployment.",
   },
   {
     slug: "elara-tts-egyptian-arabic",

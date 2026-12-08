@@ -53,6 +53,29 @@ export const galleries: Record<string, GalleryGroup[]> = {
     },
   ],
 
+  "pharmavique-drug-intelligence": [
+    {
+      title: "App screens",
+      note: "Screenshots of the running app. The interface is Arabic and right-to-left.",
+      shots: [
+        s("pharmavique", "home", 780, 1688, "Home: search by name or ingredient, scan a medicine box or search by voice."),
+        s("pharmavique", "search", 780, 1688, "Search results for Panadol, with a spelling suggestion, filters and the match type of each result."),
+        s("pharmavique", "drug", 780, 1688, "Drug page: registration number, official-data badge, fetch date and active ingredient."),
+        s("pharmavique", "scan-review", 780, 1688, "Box scan review: the text read from the photo and the closest products in the official registry."),
+        s("pharmavique", "assistant", 780, 1688, "Assistant: three answer levels, a cited answer, a listen button and follow-up questions."),
+        s("pharmavique", "voice", 780, 1688, "Voice search while listening; the transcript can be edited before searching."),
+      ],
+    },
+    {
+      title: "Dark theme",
+      shots: [
+        s("pharmavique", "home-dark", 780, 1688, "Home in the dark theme."),
+        s("pharmavique", "search-dark", 780, 1688, "Search results in the dark theme."),
+        s("pharmavique", "assistant-dark", 780, 1688, "Assistant in the dark theme."),
+      ],
+    },
+  ],
+
   "arabic-medical-llm": [
     {
       title: "Chat interface",
