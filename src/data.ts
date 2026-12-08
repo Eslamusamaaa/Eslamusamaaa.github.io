@@ -563,7 +563,7 @@ export const projects: Project[] = [
     status: "Public repository · live demo · information only, not medical advice",
     summary:
       "A bilingual (Arabic and English) platform on the Saudi SFDA drug registry: search or photograph a medicine, see other products with the same active ingredient sorted by price, and ask an assistant that answers from retrieved records with numbered citations.",
-    tags: ["LangGraph", "FastAPI", "PostgreSQL", "pgvector", "React Native", "RAG"],
+    tags: ["LangGraph", "LangChain", "FastAPI", "pgvector", "PostgreSQL", "React Native", "RAG"],
     overview:
       "Pharmavique helps people in Saudi Arabia understand the medicines they use, and serves patients, pharmacists and pharmaceutical companies. It holds 9,265 registered products from the Saudi Food and Drug Authority, each stored with its source. A user can search by name, point the camera at a medicine box or a prescription, or ask a question and hear the answer in a Saudi Arabic voice. It runs as one FastAPI service with a React Native (Expo) app that also works as a website.",
     problem:
@@ -614,7 +614,8 @@ export const projects: Project[] = [
     stack: [
       { name: "Python 3.12, FastAPI, Pydantic", role: "API and domain logic" },
       { name: "PostgreSQL (pg_trgm, pgvector), SQLAlchemy, Alembic", role: "Registry, fuzzy search and vector retrieval" },
-      { name: "LangGraph, LangChain", role: "Tool-calling assistant agent" },
+      { name: "LangGraph", role: "Agent graph: the model and tool loop with a step limit" },
+      { name: "LangChain (Core, OpenAI)", role: "Messages, tool definitions and the chat client for OpenAI-compatible model providers" },
       { name: "gpt-oss-120b via Groq, with fallbacks", role: "Assistant model" },
       { name: "bge-m3, bge-reranker (Cloudflare Workers AI)", role: "Embeddings and reranking" },
       { name: "Vision-language models (Llama 4 Scout, then fallbacks)", role: "Reading medicine boxes and prescriptions" },
