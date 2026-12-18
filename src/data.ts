@@ -203,15 +203,15 @@ export const projects: Project[] = [
   },
   {
     slug: "whatsapp-ai-chatbots",
-    title: "AI shopping assistant on WhatsApp",
+    title: "WhatsApp AI assistant platform",
     kind: "Zikola · multi-tenant SaaS · WhatsApp + web",
     group: "professional",
     status: "Live for online stores at Zikola · try the demo lines below · private repositories",
     summary:
-      "A multi-tenant, bilingual (Arabic/English) WhatsApp commerce bot that serves many stores from one platform. A store onboards with just its storefront URL, its catalog syncs automatically, and the bot answers shoppers from that store's real catalog and customer data. A companion mobile app lets merchants watch the bot and step in.",
+      "A multi-tenant, bilingual (Arabic/English) WhatsApp AI assistant that serves many businesses from one platform, for sales, customer support or general inquiries. It runs today for online stores: a store onboards with just its storefront URL, its catalog syncs automatically, and the bot answers shoppers from that store's real catalog and customer data. A companion mobile app lets merchants watch the bot and step in.",
     tags: ["WhatsApp Cloud API", "LangGraph", "RAG", "Multi-tenant", "PWA"],
     overview:
-      "At Zikola I built a WhatsApp shopping assistant that sells and supports customers inside the chat app they already use, for many stores at once. A merchant onboards by giving the storefront URL; the catalog is imported and kept in sync automatically. Shoppers get deterministic button menus for the steps that must be exact, and a LangGraph agent for open questions that reaches the catalog only through a fixed tool registry, so it cannot invent products or prices. The bot understands voice notes and photos, tracks orders and hands over to a person. Around it sits a control plane for releases, Meta connections, plans and campaigns, and a separate Arabic-first mobile app where merchants monitor the conversations.",
+      "At Zikola I built a WhatsApp AI assistant platform that answers, sells to and supports customers inside the chat app they already use, for many businesses at once. The same engine can answer support questions or general inquiries from any business's own information; its first deployment is for online stores. A merchant onboards by giving the storefront URL; the catalog is imported and kept in sync automatically. Shoppers get deterministic button menus for the steps that must be exact, and a LangGraph agent for open questions that reaches the catalog only through a fixed tool registry, so it cannot invent products or prices. The bot understands voice notes and photos, tracks orders and hands over to a person. Around it sits a control plane for releases, Meta connections, plans and campaigns, and a separate Arabic-first mobile app where merchants monitor the conversations.",
     problem:
       "Free-text-only bots tend to invent products, prices and links, while button-only bots feel rigid. Customers send voice notes and photos instead of typing. And a platform that serves many stores has to keep every store's data, credentials and customers apart, onboard a new store without engineering work, and still let the merchant see what the bot said and take over when it matters.",
     flowTitle: "What happens to a customer message",
@@ -1294,8 +1294,8 @@ export const projects: Project[] = [
 export type ExperienceLink = { label: string; to?: string; href?: string };
 export const zikolaWork: { title: string; body: string; links: ExperienceLink[] }[] = [
   {
-    title: "AI Shopping Assistant (WhatsApp + Web)",
-    body: "Built a multi-tenant, bilingual (Arabic/English) WhatsApp commerce bot serving many stores from one platform; a store onboards with just its storefront URL and its catalog syncs automatically. Answers from each store's real catalog with LangGraph, LangChain, and RAG: deterministic menus handle taps with no model call, and the LLM reaches the catalog only through a fixed tool registry. Handles voice notes, photos, order tracking, and human handoff; secured with row-level tenant isolation, encrypted credentials, signed webhooks, and a two-factor admin console, plus a control plane for releases, Meta connections, plans, and consent-tracked campaigns. Also built an Arabic-first mobile PWA where merchants monitor the bot, step in, and get push notifications, with intent classification and PII redaction before any AI call.",
+    title: "WhatsApp AI Assistant Platform (WhatsApp + Web)",
+    body: "Built a multi-tenant, bilingual (Arabic/English) WhatsApp AI assistant platform for sales, support and inquiries, serving many businesses from one platform; for online stores, a store onboards with just its storefront URL and its catalog syncs automatically. Answers from each store's real catalog with LangGraph, LangChain, and RAG: deterministic menus handle taps with no model call, and the LLM reaches the catalog only through a fixed tool registry. Handles voice notes, photos, order tracking, and human handoff; secured with row-level tenant isolation, encrypted credentials, signed webhooks, and a two-factor admin console, plus a control plane for releases, Meta connections, plans, and consent-tracked campaigns. Also built an Arabic-first mobile PWA where merchants monitor the bot, step in, and get push notifications, with intent classification and PII redaction before any AI call.",
     links: [{ label: "Case study", to: "/projects/whatsapp-ai-chatbots" }],
   },
   {

@@ -103,7 +103,7 @@ export default function Demos() {
             <span>Live demos</span>
           </h2>
           <p className="sub-lede">
-            My WhatsApp shopping assistant runs live for these stores. Message one to try it. <Link to="/projects/whatsapp-ai-chatbots">How it works</Link>.
+            My WhatsApp AI assistant runs live for these stores. Message one to try it. <Link to="/projects/whatsapp-ai-chatbots">How it works</Link>.
           </p>
           <a className="btn wa" href={whatsappBots[0].href} target="_blank" rel="noopener noreferrer">
             <WaIcon /> Try it live
