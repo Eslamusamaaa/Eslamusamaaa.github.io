@@ -203,7 +203,7 @@ export const projects: Project[] = [
   },
   {
     slug: "whatsapp-ai-chatbots",
-    title: "WhatsApp AI assistant platform",
+    title: "AI customer assistant on WhatsApp",
     kind: "Zikola · multi-tenant SaaS · WhatsApp + web",
     group: "professional",
     status: "Live for online stores at Zikola · try the demo lines below · private repositories",
@@ -1294,7 +1294,7 @@ export const projects: Project[] = [
 export type ExperienceLink = { label: string; to?: string; href?: string };
 export const zikolaWork: { title: string; body: string; links: ExperienceLink[] }[] = [
   {
-    title: "WhatsApp AI Assistant Platform (WhatsApp + Web)",
+    title: "AI Customer Assistant (WhatsApp + Web)",
     body: "Built a multi-tenant, bilingual (Arabic/English) WhatsApp AI assistant platform for sales, support and inquiries, serving many businesses from one platform; for online stores, a store onboards with just its storefront URL and its catalog syncs automatically. Answers from each store's real catalog with LangGraph, LangChain, and RAG: deterministic menus handle taps with no model call, and the LLM reaches the catalog only through a fixed tool registry. Handles voice notes, photos, order tracking, and human handoff; secured with row-level tenant isolation, encrypted credentials, signed webhooks, and a two-factor admin console, plus a control plane for releases, Meta connections, plans, and consent-tracked campaigns. Also built an Arabic-first mobile PWA where merchants monitor the bot, step in, and get push notifications, with intent classification and PII redaction before any AI call.",
     links: [{ label: "Case study", to: "/projects/whatsapp-ai-chatbots" }],
   },
