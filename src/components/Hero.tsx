@@ -61,8 +61,8 @@ export default function Hero() {
         <figure className="portrait fade-in">
           <a href={profile.whatsapp} target="_blank" rel="noopener noreferrer" aria-label="Chat with Eslam Osama on WhatsApp (opens in a new tab)">
             <picture>
-              <source type="image/webp" srcSet={[400, 840, 1120].map((w) => `${asset(`img/eslam-${w}.webp?v=3`)} ${w}w`).join(", ")} sizes="(max-width: 900px) 320px, 420px" />
-              <img src={asset("img/eslam-profile.jpg?v=3")} alt="Portrait of Eslam Osama" width={1120} height={1400} fetchPriority="high" />
+              <source type="image/webp" srcSet={[400, 560].map((w) => `${asset(`img/eslam-${w}.webp?v=4`)} ${w}w`).join(", ")} sizes="(max-width: 900px) 320px, 420px" />
+              <img src={asset("img/eslam-profile.jpg?v=4")} alt="Portrait of Eslam Osama" width={560} height={700} fetchPriority="high" />
             </picture>
             <span className="portrait-badge">
               <WaIcon size={16} /> Chat on WhatsApp
