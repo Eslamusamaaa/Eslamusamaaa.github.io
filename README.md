@@ -50,7 +50,7 @@ npm run preview
 All text and links live in `src/data.ts`.
 
 - **Profile and contact:** edit the `profile` object (name, email, phone, WhatsApp link, CV path).
-- **CV:** replace `public/cv/Eslam-Osama-CV.pdf` with a new file of the same name, or change `profile.cvUrl`.
+- **CV:** replace `public/cv/Eslam-Osama-Mahmoud-CV.pdf` with a new file of the same name, or change `profile.cvUrl`.
 - **Add a project:** add an entry to the `projects` array (`group: "professional"` for the featured grid, `"personal"` for the projects grid). Each case study page is generated from its fields; set `video` to show a "Watch Project Explanation" button.
 - **WhatsApp bots:** edit `whatsappBots`. Numbers are Saudi mobile numbers (9 digits starting with 5); the link is built as `https://wa.me/966` plus the digits.
 - **Skills, experience, education:** edit `skills`, `zikolaWork`, `education` and `training`.
