@@ -29,7 +29,7 @@ function page({ title, description, path }) {
 for (const p of projects) {
   const dir = `dist/projects/${p.slug}`;
   mkdirSync(dir, { recursive: true });
-  writeFileSync(`${dir}/index.html`, page({ title: `${p.title} · Eslam Usama`, description: p.summary, path: `/projects/${p.slug}` }));
+  writeFileSync(`${dir}/index.html`, page({ title: `${p.title} · Eslam Osama`, description: p.summary, path: `/projects/${p.slug}` }));
 }
 writeFileSync("dist/404.html", html);
 

@@ -1,8 +1,8 @@
-﻿# Eslam Usama · AI & Machine Learning Engineer Portfolio
+﻿# Eslam Osama · AI & Machine Learning Engineer Portfolio
 
 Live site: **https://eslamusamaaa.github.io/#/**
 
-A static, responsive portfolio for Eslam Usama, an AI & Machine Learning Engineer working across machine learning, deep learning, computer vision, NLP, generative AI, RAG and AI agents.
+A static, responsive portfolio for Eslam Osama, an AI & Machine Learning Engineer working across machine learning, deep learning, computer vision, NLP, generative AI, RAG and AI agents.
 
 ## What's on the site
 

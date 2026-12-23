@@ -97,10 +97,10 @@ export function About() {
               {i === 0 ? (
                 <>
                   I'm{" "}
-                  <a className="name-link" href={profile.whatsapp} target="_blank" rel="noopener noreferrer" aria-label="Eslam Usama, chat on WhatsApp (opens in a new tab)">
-                    Eslam Usama
+                  <a className="name-link" href={profile.whatsapp} target="_blank" rel="noopener noreferrer" aria-label="Eslam Osama, chat on WhatsApp (opens in a new tab)">
+                    Eslam Osama
                   </a>
-                  {para.replace(/^I'm Eslam Usama/, "")}
+                  {para.replace(/^I'm Eslam Osama/, "")}
                 </>
               ) : (
                 para
@@ -302,7 +302,7 @@ export function Footer() {
       <div className="wrap footer-row">
         <span>
           © {new Date().getFullYear()}{" "}
-          <a className="name-link" href={profile.whatsapp} target="_blank" rel="noopener noreferrer" aria-label="Eslam Usama, chat on WhatsApp (opens in a new tab)">
+          <a className="name-link" href={profile.whatsapp} target="_blank" rel="noopener noreferrer" aria-label="Eslam Osama, chat on WhatsApp (opens in a new tab)">
             {profile.name}
           </a>{" "}
           · AI & Machine Learning Engineer

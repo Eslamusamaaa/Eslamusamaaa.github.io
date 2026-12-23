@@ -19,7 +19,7 @@ function Divider() {
 function Home() {
   const loc = useLocation();
   const ref = useRef<HTMLElement>(null);
-  usePageMeta("Eslam Usama · AI & Machine Learning Engineer",`${hero.title} ${hero.lede}`, "/");
+  usePageMeta("Eslam Osama · AI & Machine Learning Engineer",`${hero.title} ${hero.lede}`, "/");
 
   // Return to the right place: a section requested by the nav, or where you left off.
   useLayoutEffect(() => {
@@ -85,7 +85,7 @@ function ScrollTop() {
 }
 
 function NotFound() {
-  usePageMeta("Page not found · Eslam Usama", "This page could not be found.", "/");
+  usePageMeta("Page not found · Eslam Osama", "This page could not be found.", "/");
   return (
     <main id="main" tabIndex={-1} className="wrap page">
       <h1>Page not found</h1>

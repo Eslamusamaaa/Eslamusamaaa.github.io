@@ -68,7 +68,7 @@ export default function ProjectPage() {
   const i = projects.findIndex((x) => x.slug === slug);
   const p = projects[i];
   usePageMeta(
-    p ? `${p.title} · Eslam Usama` : "Project not found · Eslam Usama",
+    p ? `${p.title} · Eslam Osama` : "Project not found · Eslam Osama",
     p ? p.summary : "This project could not be found.",
     p ? `/projects/${p.slug}` : "/"
   );

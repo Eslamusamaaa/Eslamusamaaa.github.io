@@ -3,8 +3,8 @@
 // customer data are published here. Edit this file to update the site.
 
 export const profile = {
-  name: "Eslam Usama",
-  shortName: "Eslam Usama",
+  name: "Eslam Osama",
+  shortName: "Eslam Osama",
   title: "AI & Machine Learning Engineer",
   location: "Egypt",
   email: "eslamosamamahmoud3@gmail.com",
@@ -1509,7 +1509,7 @@ export const hero = {
 };
 
 export const about = [
-  "I'm Eslam Usama, an AI & Machine Learning Engineer focused on building intelligent systems that turn complex problems into practical AI-powered solutions. My interests span Machine Learning, Deep Learning, Computer Vision, Natural Language Processing and Generative AI.",
+  "I'm Eslam Osama, an AI & Machine Learning Engineer focused on building intelligent systems that turn complex problems into practical AI-powered solutions. My interests span Machine Learning, Deep Learning, Computer Vision, Natural Language Processing and Generative AI.",
   "I studied Computer Science at the Faculty of Computers and Information, Mansoura University (2022 to 2026), and I have worked as an AI & Machine Learning Engineer at Zikola since April 2026.",
   "Much of my recent work is in Arabic: WhatsApp and voice assistants for online stores, automated AI calls, and an Egyptian Arabic text-to-speech model.",
 ];
