@@ -13,6 +13,7 @@ export const profile = {
   whatsapp: "https://wa.me/201095178021", // personal number, separate from the bot lines
   github: "https://github.com/Eslamusamaaa",
   linkedin: "https://www.linkedin.com/in/eslam-usamaaa",
+  upwork: "https://www.upwork.com/freelancers/~014999bcd8fb241ec1?viewMode=1",
   cvUrl: "cv/Eslam-Usama-CV.pdf" as string | null, // file lives in /public/cv
   cvLabel: "Download CV",
 };
@@ -75,7 +76,7 @@ export type Project = {
   /** Filter categories used by the work section. */
   cats: string[];
   /** Small visual motif drawn on cards. */
-  motif: "quiz" | "meeting" | "chat" | "mic" | "call" | "analytics" | "volley" | "pharma" | "assess" | "speech" | "scan" | "medllm" | "ecosystem" | "energy" | "topics" | "gear" | "sleep";
+  motif: "quiz" | "meeting" | "chat" | "mic" | "call" | "analytics" | "volley" | "pose" | "pharma" | "assess" | "speech" | "scan" | "medllm" | "ecosystem" | "energy" | "topics" | "gear" | "sleep";
   /** One true sentence shown on the collapsed card. */
   oneLine: string;
 };
@@ -578,9 +579,10 @@ export const projects: Project[] = [
     ],
     next: ["Evaluate the full video pipeline on unseen match footage.", "Add the raw backbone feature to the player representation, as in the paper."],
     links: [
-      { label: "Live demo", href: "https://volleyball-group-activity-recogni.vercel.app" },
+      { label: "Live demo", href: "https://volleyball-group-activity-recogniti.vercel.app" },
       { label: "View source code", href: "https://github.com/Eslamusamaaa/Volleyball-group-activity-recognition" },
     ],
+    actions: [{ label: "Live demo", href: "https://volleyball-group-activity-recogniti.vercel.app" }],
     contribution: "Repository owned by my GitHub account: all training code, baselines, detector and tracker integration, inference pipeline, backend and web interface.",
   },
   {
@@ -680,6 +682,103 @@ export const projects: Project[] = [
     ],
     actions: [{ label: "Live demo", href: "https://pharmavique.vercel.app" }],
     contribution: "Repository owned by my GitHub account: data pipeline, search, assistant and guardrails, scanning and voice, API, app and deployment.",
+  },
+  {
+    slug: "sports-pose-analysis",
+    title: "Sports pose analysis: karate and swimming",
+    kind: "Proof of concept · computer vision · pose estimation",
+    group: "personal",
+    status: "Proof of concept · public repository · runs locally on a 4 GB GPU, no hosted demo",
+    summary:
+      "A proof of concept that reads sport from body movement: one shared pipeline finds the skeletons in a video, follows each athlete and classifies the motion. It includes a swimming-stroke model trained on synthetic data and a zero-shot vision-language prototype for karate techniques.",
+    tags: ["OpenPose", "ST-GCN", "ByteTrack", "Qwen3-VL", "PyTorch", "FastAPI", "React"],
+    overview:
+      "This project tests how far skeleton-based action analysis can go for two sports, karate kumite and swimming, when almost no labelled video exists. A web app takes an uploaded video or a live webcam, extracts body joints, keeps each player's identity through the clip, converts the skeletons and classifies them over sliding windows, then shows a timeline per player in the browser. On top of that shared pipeline I tried several ways around the missing labels: pretrained skeleton models, synthetic training data and a local vision-language model.",
+    problem:
+      "The hard part is labels, not infrastructure. No labelled karate video dataset turned out to be publicly downloadable, and there was no labelled real swimming footage to train on. A kumite match also puts a referee, a coach and teammates in the frame, and the two fighters cross and clinch, so the system must first know who is who before it can say what anyone is doing.",
+    flowTitle: "From video to a timeline per player",
+    flowCaveat: "This is a proof of concept. There is no trained karate model yet, and the swimming model has only been measured on synthetic data, so no real-world accuracy is claimed for either sport.",
+    flow: [
+      { title: "Video", note: "Upload a clip or use the live webcam mode at about 10 fps" },
+      { title: "Pose engine", note: "OpenPose BODY_25 on the GPU, or RTMPose or YOLO11-pose, all writing the same JSON format" },
+      { title: "Tracking", note: "ByteTrack adapted to skeletons, with OSNet re-identification and a Viterbi pass that repairs identity swaps" },
+      { title: "Conversion", note: "BODY_25 to COCO-17: a pure subset and reorder of joints, with no interpolation" },
+      { title: "Classification", note: "Sliding windows into ST-GCN and PoseC3D, or numbered frame grids into a vision-language model" },
+      { title: "Report", note: "A timeline per player in the browser, plus HTML reports for the vision-language runs" },
+    ],
+    diagram: {
+      src: "img/projects/sports-pose-analysis/pipeline.webp",
+      alt: "Pipeline diagram: video, pose engine, tracking and players, BODY_25 to COCO-17 conversion and 1 to 2 second windows feed a skeleton classifier and a vision-language model, which produce a timeline per player, an HTML report and a live view",
+      caption: "The analysis pipeline shared by karate and swimming.",
+      width: 1960,
+      height: 660,
+    },
+    cats: ["Vision"],
+    motif: "pose",
+    oneLine: "Proof of concept: skeleton tracking for karate and swimming, with a stroke model trained on synthetic data and not yet measured on real video.",
+    implementation: [
+      {
+        heading: "End-to-end web app",
+        body: "A FastAPI backend runs each stage as an isolated step and a React and TypeScript frontend shows pipeline status, the skeleton overlay, the timeline and previous jobs. If the classifier fails, the pose results are still kept. Live webcam mode streams the camera frame and the skeleton over a WebSocket.",
+      },
+      {
+        heading: "Pose estimation on a small GPU",
+        body: "Moving OpenPose from CPU to an RTX 3050 with 4 GB cut the time per frame from 2.19 s to 0.071 s, about 30 times faster. RTMPose and YOLO11-pose were added as alternative engines behind the same output format, so tracking and classification do not change when the engine does.",
+      },
+      {
+        heading: "Following the two fighters",
+        body: "A simple centroid tracker produced 21 tracks for 2 fighters on one 4,865-frame match. It was replaced with ByteTrack adapted to skeleton boxes. The players are chosen by how much their hands and feet move, which excludes the coach and spectators, and a two-state Viterbi pass undoes identity swaps after a clinch.",
+      },
+      {
+        heading: "Swimming strokes from synthetic data",
+        body: "An ST-GCN pretrained on NTU RGB+D 60 was fine-tuned on SwimXYZ, a public set of synthetic swimmers, to recognise freestyle, backstroke, breaststroke and butterfly. Training adds dropped limbs, jitter and scaling so the clean joints look like real detector output, and the data is split by underlying motion so renders of one motion never appear in both train and validation.",
+      },
+      {
+        heading: "Zero-shot karate labelling with a vision-language model",
+        body: "Each 1.2-second window becomes one grid of 8 numbered frames, with the players boxed in blue and orange. A local model served by llama.cpp fills a JSON schema step by step and ends in one of 12 World Karate Federation labels. Qwen3-VL-4B, Qwen3.5-4B and Gemma 3 4B were compared on the same 138 windows of one match.",
+      },
+      {
+        heading: "Pretrained models tested, and rejected when they failed",
+        body: "ST-GCN and PoseC3D trained on everyday actions run as an ensemble, but they do not know karate and cannot name a technique. HMDB51, UCF101 and Kinetics-400 checkpoints returned labels such as HulaHoop on a kumite clip, so they were disabled.",
+      },
+      {
+        heading: "Dataset research",
+        body: "A written survey of karate datasets records what is usable, what is gated and whom to contact, with a label taxonomy, an annotation plan and a protocol for preventing leakage between athletes, matches and cameras.",
+      },
+    ],
+    stack: [
+      { name: "OpenPose, RTMPose, YOLO11-pose", role: "Interchangeable pose engines" },
+      { name: "ByteTrack, OSNet, Viterbi", role: "Player tracking, re-identification and swap repair" },
+      { name: "PyTorch, MMAction2 (ST-GCN, PoseC3D)", role: "Skeleton action classification and fine-tuning" },
+      { name: "SwimXYZ (CC BY 4.0)", role: "Synthetic swimming data for training" },
+      { name: "Qwen3-VL, Qwen3.5, Gemma 3 via llama.cpp", role: "Local vision-language models for zero-shot labels" },
+      { name: "FastAPI, WebSockets", role: "Backend, jobs and live sessions" },
+      { name: "React, TypeScript, Vite", role: "Upload, timeline, live view and sport pages" },
+    ],
+    challenges: [
+      { challenge: "No labelled karate video to train on", solution: "Compared three routes (pretrained skeletons, synthetic data and a vision-language model) and kept the last one as a source of suggestions for a human to confirm." },
+      { challenge: "Stationary referees outranked the athletes", solution: "People are ranked by confidence, presence and motion together, and the players by hand and foot movement." },
+      { challenge: "Choosing the window length", solution: "Measured on real kumite footage: 1-second windows surfaced 6 strikes, against 1 with 3.3 seconds and 0 with 0.4 seconds." },
+      { challenge: "Swimmers are hard to see through water and splash", solution: "Three engines were compared on a front-view clip: RTMPose found the swimmer in 69% of frames, YOLO11-pose in 34% and OpenPose in 25%." },
+    ],
+    results: [
+      "The full path from upload to pose, tracking, classification and browser timeline works end to end, along with the live webcam mode.",
+      "Swimming model: 99.93% top-1 on 4,197 held-out synthetic windows (16,647 used for training). This is a synthetic-data figure only.",
+      "Pose extraction runs at 0.071 s per frame on the GPU, against 2.19 s on the CPU.",
+    ],
+    limitations: [
+      "There is no trained karate classifier. The system does not recognise karate techniques reliably and is not presented as doing so.",
+      "Swimming accuracy on real pool video is unknown, because no labelled real footage was available.",
+      "The three vision-language models disagree strongly and there is no ground truth, so no accuracy is reported for them.",
+      "Match and swimming videos are not published because their usage rights are unclear.",
+    ],
+    next: [
+      "Build an annotation tool where a person confirms or corrects the model's suggestions.",
+      "Train a karate model on Kyokushin motion-capture data projected to 2D, tested on athletes it has never seen.",
+      "Label a small set of real swimming video to measure the gap from synthetic data.",
+    ],
+    links: [{ label: "View source code", href: "https://github.com/Eslamusamaaa/sports-pose-analysis" }],
+    contribution: "Repository owned by my GitHub account: the web app, tracking and player identity, swimming model training, vision-language prototype and dataset research.",
   },
   {
     slug: "elara-tts-egyptian-arabic",

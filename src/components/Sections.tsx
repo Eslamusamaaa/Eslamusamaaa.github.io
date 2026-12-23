@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { about, education, profile, projects, skillMap, skills, training, zikolaWork } from "../data";
 import { asset, finePointer, prefersReducedMotion } from "../lib";
 import { ProjectCard } from "./Work";
-import { ArrowIcon, CheckIcon, CopyIcon, GitHubIcon, LinkedInIcon, WaIcon } from "./icons";
+import { ArrowIcon, CheckIcon, CopyIcon, GitHubIcon, LinkedInIcon, UpworkIcon, WaIcon } from "./icons";
 
 export function Projects() {
   const personal = projects.filter((p) => p.group === "personal");
@@ -283,6 +283,13 @@ export function Contact() {
               <Go />
             </a>
           </li>
+          <li>
+            <span>Upwork</span>
+            <a href={profile.upwork} target="_blank" rel="noopener noreferrer">
+              <UpworkIcon size={16} /> Hire me on Upwork
+              <Go />
+            </a>
+          </li>
         </ul>
       </div>
     </section>
@@ -306,6 +313,9 @@ export function Footer() {
           </a>
           <a href={profile.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub (opens in a new tab)">
             <GitHubIcon size={18} />
+          </a>
+          <a href={profile.upwork} target="_blank" rel="noopener noreferrer" aria-label="Upwork (opens in a new tab)">
+            <UpworkIcon size={18} />
           </a>
           {profile.cvUrl && (
             <a href={asset(profile.cvUrl)} download>

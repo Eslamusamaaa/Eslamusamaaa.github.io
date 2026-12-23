@@ -2,7 +2,7 @@ import { useRef } from "react";
 import { hero, profile } from "../data";
 import { asset, gsap, MOTION, scrollToId, useMotion } from "../lib";
 import { Waveform } from "./Motifs";
-import { GitHubIcon, LinkedInIcon, WaIcon } from "./icons";
+import { GitHubIcon, LinkedInIcon, UpworkIcon, WaIcon } from "./icons";
 
 export default function Hero() {
   const ref = useRef<HTMLElement>(null);
@@ -51,6 +51,9 @@ export default function Hero() {
               </a>
               <a className="icon-link" href={profile.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile (opens in a new tab)">
                 <LinkedInIcon />
+              </a>
+              <a className="icon-link" href={profile.upwork} target="_blank" rel="noopener noreferrer" aria-label="Upwork profile (opens in a new tab)">
+                <UpworkIcon />
               </a>
             </span>
           </div>

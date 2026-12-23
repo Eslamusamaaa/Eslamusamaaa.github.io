@@ -53,6 +53,27 @@ export const galleries: Record<string, GalleryGroup[]> = {
     },
   ],
 
+  "sports-pose-analysis": [
+    {
+      title: "Approaches and experiments",
+      note: "Figures from the project repository. Match and swimming footage is not shown because its usage rights are unclear.",
+      shots: [
+        s("sports-pose-analysis", "karate-approaches", 1720, 856, "Every karate approach and where it stands, from built to not started."),
+        s("sports-pose-analysis", "vlm-flow", 1920, 370, "The vision-language labelling steps: windows, frame grids, JSON-schema answers and reports."),
+        s("sports-pose-analysis", "vlm-label-counts", 1920, 820, "Labels given by three vision-language models on the same match. They disagree, and there is no ground truth."),
+      ],
+    },
+    {
+      title: "Measurements",
+      shots: [
+        s("sports-pose-analysis", "swim-val-accuracy", 1280, 680, "Swimming ST-GCN: validation accuracy per epoch, on synthetic data only."),
+        s("sports-pose-analysis", "pose-engines-swim", 1200, 344, "Share of frames where each pose engine found the swimmer, front-view clip."),
+        s("sports-pose-analysis", "openpose-speed", 1200, 276, "OpenPose time per frame: 2.19 s on the CPU, 0.071 s on the GPU."),
+        s("sports-pose-analysis", "window-length", 1200, 344, "Strikes found by window length on kumite footage: 1 second works best."),
+      ],
+    },
+  ],
+
   "pharmavique-drug-intelligence": [
     {
       title: "App screens",

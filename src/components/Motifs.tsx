@@ -157,6 +157,39 @@ export function Motif({ type }: { type: Project["motif"] }) {
           <circle cx="56" cy="9" r="4.5" className="mfill-strong" />
         </svg>
       );
+    // Sports pose analysis: a karate kick and a swimmer, both drawn as tracked skeletons.
+    case "pose":
+      return (
+        <svg {...common}>
+          {/* karate: high kick, with guard up */}
+          <line x1="6" x2="54" y1="68" y2="68" className="mnet" />
+          <circle cx="17" cy="13" r="5" className="mfill-strong" />
+          <path d="M20 21 L28 40 M28 40 L25 54 L28 67 M28 40 L42 30 L57 14 M20 21 L31 25 L35 16 M20 21 L11 30 L18 36" className="mline" />
+          {[
+            [28, 40],
+            [25, 54],
+            [42, 30],
+            [57, 14],
+            [31, 25],
+            [11, 30],
+          ].map(([x, y]) => (
+            <circle key={`${x}-${y}`} cx={x} cy={y} r="2.2" className="mdot" />
+          ))}
+          {/* swimming: front crawl at the surface */}
+          <circle cx="101" cy="38" r="5" className="mfill-strong" />
+          <path d="M92 41 L78 44 L65 47 M92 41 L95 25 L110 27" className="mline" />
+          {[
+            [92, 41],
+            [78, 44],
+            [95, 25],
+            [110, 27],
+          ].map(([x, y]) => (
+            <circle key={`${x}-${y}`} cx={x} cy={y} r="2.2" className="mdot" />
+          ))}
+          <path d="M64 56 q6 -5 12 0 t12 0 t12 0 t12 0" className="ms" />
+          <path d="M64 65 q6 -5 12 0 t12 0 t12 0 t12 0" className="ma faint" />
+        </svg>
+      );
     // Pharmavique: a medicine box being scanned, matched to equivalents ranked by price.
     case "pharma":
       return (
