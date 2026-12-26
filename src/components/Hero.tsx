@@ -40,11 +40,6 @@ export default function Hero() {
             <button type="button" className="btn primary magnetic" onClick={() => scrollToId("work")}>
               See the work
             </button>
-            {profile.cvUrl && (
-              <a className="btn secondary" href={asset(profile.cvUrl)} download>
-                {profile.cvLabel}
-              </a>
-            )}
             <span className="icon-links">
               <a className="icon-link" href={profile.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub profile (opens in a new tab)">
                 <GitHubIcon />

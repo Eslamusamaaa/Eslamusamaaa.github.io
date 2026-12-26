@@ -5,4 +5,3 @@ dist
 *.jpeg
 *.jpg
 !public/img/*
-!public/cv/*.pdf

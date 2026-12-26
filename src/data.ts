@@ -14,8 +14,6 @@ export const profile = {
   github: "https://github.com/Eslamusamaaa",
   linkedin: "https://www.linkedin.com/in/eslam-usamaaa",
   upwork: "https://www.upwork.com/freelancers/~014999bcd8fb241ec1?viewMode=1",
-  cvUrl: "cv/Eslam-Osama-Mahmoud-CV.pdf" as string | null, // file lives in /public/cv
-  cvLabel: "Download CV",
 };
 
 // Saudi mobile numbers are 9 digits starting with 5; wa.me needs country code + digits only.
