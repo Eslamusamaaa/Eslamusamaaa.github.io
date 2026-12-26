@@ -1033,7 +1033,7 @@ export const projects: Project[] = [
     status: "Public repository · live deployment · proof of concept",
     summary:
       "An Arabic-first, multi-role platform: parents, teachers and specialists answer a structured screening, a transparent rule engine scores 17 developmental domains, and a RAG-grounded LLM drafts a report that a licensed specialist must approve.",
-    tags: ["RAG", "FastAPI", "Rule engine", "Qdrant"],
+    tags: ["RAG", "FastAPI", "Rule engine", "pgvector"],
     overview:
       "Akhessai (أخصائي) is a case-management platform for special education. A child goes through a multi-informant screening in which a parent, a teacher and a licensed specialist each answer questions across 17 developmental domains. A deterministic rule engine scores the domains and flags which of 6 clinical specialties are relevant and how urgent the case is. Retrieval over a 500-document Arabic clinical corpus then grounds an LLM that drafts a structured report, which a specialist reviews, edits and approves. The interface and clinical content are in Arabic (RTL).",
     problem:
@@ -1066,7 +1066,7 @@ export const projects: Project[] = [
       },
       {
         heading: "RAG over an Arabic clinical corpus",
-        body: "A 500-document Arabic corpus, adapted from published clinical guidelines, is filtered by specialty and age band, embedded with a multilingual MiniLM model and searched by cosine similarity through Qdrant, with an in-memory fallback when Qdrant is not running.",
+        body: "A 500-document Arabic corpus, adapted from published clinical guidelines, is filtered by specialty and age band, embedded with bge-m3 and searched by cosine similarity through PostgreSQL with pgvector, with an in-memory fallback.",
       },
       {
         heading: "Constrained report generation",
@@ -1082,7 +1082,7 @@ export const projects: Project[] = [
       },
       {
         heading: "Deployment",
-        body: "The front end and the API are two separate Vercel projects joined by a same-origin /api rewrite, so the browser never makes a cross-origin call. Data lives in managed PostgreSQL (Neon), and a Docker Compose stack runs PostgreSQL, Qdrant, the API and the front end locally.",
+        body: "The front end and the API are two separate Vercel projects joined by a same-origin /api rewrite, so the browser never makes a cross-origin call. Data lives in managed PostgreSQL (Neon), and a Docker Compose stack runs PostgreSQL with pgvector, the API and the front end locally.",
       },
       {
         heading: "Four role-scoped dashboards",
@@ -1093,7 +1093,7 @@ export const projects: Project[] = [
       { name: "React, TypeScript, Vite, Tailwind", role: "Arabic RTL front end and four role dashboards" },
       { name: "FastAPI, SQLAlchemy, PostgreSQL", role: "API, persistence and role-based access" },
       { name: "YAML rule engine (Python)", role: "Transparent domain scoring and triage" },
-      { name: "sentence-transformers, Qdrant", role: "Multilingual embeddings and vector search" },
+      { name: "bge-m3, pgvector", role: "Multilingual embeddings and vector search" },
       { name: "Gemini 2.5 Flash via OpenRouter, Pydantic", role: "Schema-validated report drafting" },
       { name: "Docker Compose, Vercel", role: "Local stack and deployment" },
     ],
@@ -1527,7 +1527,7 @@ export const skillMap: { skill: string; keys: string[] }[] = [
   { skill: "AI automation", keys: ["n8n", "automation", "webhook", "workflow"] },
   { skill: "n8n", keys: ["n8n"] },
   { skill: "RAG", keys: ["rag", "retrieval", "faiss", "qdrant", "chroma"] },
-  { skill: "Vector databases", keys: ["faiss", "qdrant", "chroma"] },
+  { skill: "Vector databases", keys: ["faiss", "qdrant", "chroma", "pgvector"] },
   { skill: "Prompt engineering", keys: ["prompt", "wording", "persona"] },
   { skill: "LLM fine-tuning", keys: ["lora", "qlora", "unsloth", "fine-tun"] },
   { skill: "Speech-to-text", keys: ["deepgram", "whisper", "speech recognition"] },
