@@ -1,7 +1,7 @@
 import { useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { about, education, profile, projects, skillMap, skills, training, zikolaWork } from "../data";
-import { asset, finePointer, prefersReducedMotion } from "../lib";
+import { finePointer, prefersReducedMotion } from "../lib";
 import { ProjectCard } from "./Work";
 import { ArrowIcon, CheckIcon, CopyIcon, GitHubIcon, LinkedInIcon, UpworkIcon, WaIcon } from "./icons";
 
@@ -108,11 +108,6 @@ export function About() {
             </p>
           ))}
           <p className="about-links">
-            {profile.cvUrl && (
-              <a href={asset(profile.cvUrl)} download>
-                {profile.cvLabel}
-              </a>
-            )}
             <a href="#skills">See my skills</a>
           </p>
         </div>
@@ -317,11 +312,6 @@ export function Footer() {
           <a href={profile.upwork} target="_blank" rel="noopener noreferrer" aria-label="Upwork (opens in a new tab)">
             <UpworkIcon size={18} />
           </a>
-          {profile.cvUrl && (
-            <a href={asset(profile.cvUrl)} download>
-              CV
-            </a>
-          )}
           <a href="#top" onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? "auto" : "smooth" }); }}>
             Back to top
           </a>
