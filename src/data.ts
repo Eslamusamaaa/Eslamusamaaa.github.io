@@ -1035,7 +1035,7 @@ export const projects: Project[] = [
       "An Arabic-first, multi-role platform: parents, teachers and specialists answer a structured screening, a transparent rule engine scores 17 developmental domains, and a RAG-grounded LLM drafts a report that a licensed specialist must approve.",
     tags: ["RAG", "FastAPI", "Rule engine", "Qdrant"],
     overview:
-      "Akhessai (أخصائي) is a case-management platform for special education. A child goes through a multi-informant screening in which a parent, a teacher and a licensed specialist each answer questions across 17 developmental domains. A deterministic rule engine scores the domains and flags which of 6 clinical specialties are relevant and how urgent the case is. Retrieval over a 120-document Arabic clinical corpus then grounds an LLM that drafts a structured report, which a specialist reviews, edits and approves. The interface and clinical content are in Arabic (RTL).",
+      "Akhessai (أخصائي) is a case-management platform for special education. A child goes through a multi-informant screening in which a parent, a teacher and a licensed specialist each answer questions across 17 developmental domains. A deterministic rule engine scores the domains and flags which of 6 clinical specialties are relevant and how urgent the case is. Retrieval over a 500-document Arabic clinical corpus then grounds an LLM that drafts a structured report, which a specialist reviews, edits and approves. The interface and clinical content are in Arabic (RTL).",
     problem:
       "Specialists need a consistent, auditable way to turn several people's observations into a report, and they cannot trust a black-box score or a model that invents clinical claims. The design goal was transparent scoring, AI limited to drafting from retrieved guidelines, and a human signing off on every report.",
     flowTitle: "How a report is built",
@@ -1050,7 +1050,7 @@ export const projects: Project[] = [
     ],
     cats: ["LLM"],
     motif: "assess",
-    oneLine: "A rule engine scores 17 domains, RAG over 120 Arabic documents grounds the draft, and a specialist approves every report.",
+    oneLine: "A rule engine scores 17 domains, RAG over 500 Arabic documents grounds the draft, and a specialist approves every report.",
     implementation: [
       {
         heading: "An adaptive questionnaire with a fixed order of informants",
@@ -1066,7 +1066,7 @@ export const projects: Project[] = [
       },
       {
         heading: "RAG over an Arabic clinical corpus",
-        body: "A 120-document Arabic corpus, adapted from published clinical guidelines, is filtered by specialty and age band, embedded with a multilingual MiniLM model and searched by cosine similarity through Qdrant, with an in-memory fallback when Qdrant is not running.",
+        body: "A 500-document Arabic corpus, adapted from published clinical guidelines, is filtered by specialty and age band, embedded with a multilingual MiniLM model and searched by cosine similarity through Qdrant, with an in-memory fallback when Qdrant is not running.",
       },
       {
         heading: "Constrained report generation",
@@ -1103,7 +1103,7 @@ export const projects: Project[] = [
       { challenge: "Sensitive data about children", solution: "Field-level encryption, redaction before the LLM call and an audit trail without raw patient data." },
     ],
     results: [
-      "The full pipeline is implemented and deployed: an 80-question adaptive screening, 17-domain scoring across 6 specialties, retrieval over 120 documents, a drafted report and specialist approval.",
+      "The full pipeline is implemented and deployed: an 80-question adaptive screening, 17-domain scoring across 6 specialties, retrieval over 500 documents, a drafted report and specialist approval.",
       "The screenshots below come from one complete case, including a run against the live deployment.",
     ],
     limitations: [
